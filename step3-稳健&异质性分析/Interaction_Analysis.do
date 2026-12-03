@@ -14,6 +14,6 @@ reg ln_income ib21.schl##i.female agep age2 disability i.rac1p hispanic i.state,
 est store D6
 
 * C6: Education years × Gender
-reg ln_income c.edu_years##i.female agep c.age2 female disability i.rac1p hispanic i.state, vce(robust)
+reg ln_income c.edu_years##i.female agep c.age2 disability i.rac1p hispanic i.state, vce(robust)
 est store C6
 
