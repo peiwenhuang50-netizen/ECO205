@@ -147,7 +147,6 @@ estimates restore D3
 lincom professional - doctorate, level(95)
 
 estimates restore D5
-
 * Does the professional–doctorate gap vary with age?
 test 23.schl#c.agep = 24.schl#c.agep
 
@@ -161,20 +160,9 @@ lincom 23.schl - 24.schl ///
 lincom 23.schl - 24.schl ///
     + 50*(23.schl#c.agep - 24.schl#c.agep)
 	
-estimates restore D5
-
-* Does the professional–doctorate gap vary with age?
-test 23.schl#c.agep = 24.schl#c.agep
-
-* Compare the two degrees at selected ages
-lincom 23.schl - 24.schl ///
-    + 30*(23.schl#c.agep - 24.schl#c.agep)
-
-lincom 23.schl - 24.schl ///
-    + 40*(23.schl#c.agep - 24.schl#c.agep)
-
-lincom 23.schl - 24.schl ///
-    + 50*(23.schl#c.agep - 24.schl#c.agep)
+* Does the professional–doctorate gap vary with gender?
+estimates restore D6
+test 23.schl#1.female = 24.schl#1.female
 
 *Figure
 
