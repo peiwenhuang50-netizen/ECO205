@@ -164,9 +164,26 @@ lincom 23.schl - 24.schl ///
 estimates restore D6
 test 23.schl#1.female = 24.schl#1.female
 
+* Section 4.2: Joint tests of the three degree interactions
+estimates restore D5
+testparm i.schl#c.agep
+
+estimates restore D6
+testparm i.schl#i.female
+
+* Section 4.3: Professional degree minus doctorate, controlling for age squared
+estimates restore D4
+lincom professional - doctorate, level(95)
+
+* Section 4.3: Professional degree minus doctorate within each sex
+estimates restore D6
+* Men (female = 0)
+lincom 23.schl - 24.schl, level(95)
+* Women (female = 1)
+lincom 23.schl - 24.schl + 23.schl#1.female - 24.schl#1.female, level(95)
 *Figure
 
-* Figures for Section 3.1
+* Figures for Section 4.1
 
 capture mkdir "figures"
 
@@ -224,7 +241,7 @@ graph combine fig_D123 fig_C123, ///
 graph export "figures/Figure_3_1_Main_Models.png", ///
     width(3000) replace
 
-* Figures for Section 3.2
+* Figures for Section 4.2
 
 capture mkdir "figures"
 
@@ -301,7 +318,7 @@ marginsplot, ///
 graph export "figures/Figure2_Education_Gender.png", ///
     width(2400) replace
 	
-* Figure 3.3: Professional degree vs doctorate
+* Section 4.3: Professional degree vs doctorate
 
 capture mkdir "figures"
 
@@ -395,5 +412,3 @@ graph export "figures/Figure_3_3_Degree_Gap.png", ///
     width(3000) replace
 
 restore
-
-
